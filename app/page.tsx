@@ -4,6 +4,7 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { Upload, Zap, Users, Sparkles, ImageIcon, Layers } from "lucide-react"
 import { ImageUploader } from "@/components/image-uploader"
+import { AuthControls } from "@/components/auth-controls"
 
 export default function Home() {
   return (
@@ -32,7 +33,7 @@ export default function Home() {
               FAQ
             </a>
           </nav>
-          <Button>Get Started</Button>
+          <AuthControls />
         </div>
       </header>
 
