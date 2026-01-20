@@ -2,16 +2,12 @@
 
 import { useEffect, useMemo, useState } from "react"
 import type { User } from "@supabase/supabase-js"
-import { createClient } from "@/lib/supabase/client"
-import { getSupabaseConfigOptional } from "@/lib/supabase/env"
+import { createClientOptional } from "@/lib/supabase/client"
 import { Button } from "@/components/ui/button"
 
 export function AuthControls() {
-  const configured = useMemo(() => getSupabaseConfigOptional() !== null, [])
-  const supabase = useMemo(() => {
-    if (!configured) return null
-    return createClient()
-  }, [configured])
+  const supabase = useMemo(() => createClientOptional(), [])
+  const configured = supabase !== null
   const [user, setUser] = useState<User | null>(null)
   const [ready, setReady] = useState(false)
 
